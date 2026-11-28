@@ -184,6 +184,8 @@ namespace Bloxstrap.UI.Elements.Dialogs
 
         private static void MoveDirectoryContents(string sourceDir, string targetDir)
         {
+            Directory.CreateDirectory(targetDir);
+
             foreach (var file in Directory.GetFiles(sourceDir))
             {
                 string destFile = Path.Combine(targetDir, Path.GetFileName(file));
@@ -191,14 +193,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
             }
 
             foreach (var dir in Directory.GetDirectories(sourceDir))
-            {
-                string destDir = Path.Combine(targetDir, Path.GetFileName(dir));
-
-                if (Directory.Exists(destDir))
-                    MoveDirectoryContents(dir, destDir);
-                else
-                    Directory.Move(dir, destDir);
-            }
+                MoveDirectoryContents(dir, Path.Combine(targetDir, Path.GetFileName(dir)));
         }
 
         private void Import()
@@ -231,23 +226,9 @@ namespace Bloxstrap.UI.Elements.Dialogs
             try
             {
                 var entries = Directory.GetFileSystemEntries(staging);
+                string sourceDir = entries.Length == 1 && Directory.Exists(entries[0]) ? entries[0] : staging;
 
-                if (entries.Length == 1 && Directory.Exists(entries[0]))
-                {
-                    Directory.Delete(finalDir, true);
-                    Directory.Move(entries[0], finalDir);
-                }
-                else
-                {
-                    foreach (var entry in entries)
-                    {
-                        string dest = Path.Combine(finalDir, Path.GetFileName(entry));
-                        if (Directory.Exists(entry))
-                            Directory.Move(entry, dest);
-                        else
-                            File.Copy(entry, dest);
-                    }
-                }
+                MoveDirectoryContents(sourceDir, finalDir);
             }
             finally
             {

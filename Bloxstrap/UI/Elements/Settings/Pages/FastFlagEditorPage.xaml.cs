@@ -256,7 +256,7 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             if (e.EditingElement is not TextBox textbox)
                 return;
 
-            switch (e.Column.Header)
+            switch (e.Column.SortMemberPath)
             {
                 case "Name":
                     string oldName = entry.Name;

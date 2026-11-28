@@ -129,6 +129,7 @@ namespace Bloxstrap
                 AuthenticatedUser? user = await GetAuthenticated();
                 if (user is null || user?.Id == 0)
                 {
+                    AuthCookie = string.Empty;
                     State = CookieState.Invalid;
                     App.Logger.WriteLine(LOG_IDENT, "Cookie is invalid");
                     return;
@@ -138,6 +139,7 @@ namespace Bloxstrap
             }
             catch (Exception ex)
             {
+                AuthCookie = string.Empty;
                 App.Logger.WriteLine(LOG_IDENT, "Failed to load cookie!");
                 App.Logger.WriteException(LOG_IDENT, ex); 
 
