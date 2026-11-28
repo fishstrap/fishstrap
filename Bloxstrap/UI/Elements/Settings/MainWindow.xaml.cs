@@ -173,7 +173,7 @@ namespace Bloxstrap.UI.Elements.Settings
 
             foreach (var item in navItems)
             {
-                if (item.PageType == null)
+                if (item.PageType == null || (item.PageType == typeof(GlobalSettingsPage) && !App.GlobalSettings.Loaded))
                     continue;
 
                 if (Activator.CreateInstance(item.PageType) is Page pageInstance)

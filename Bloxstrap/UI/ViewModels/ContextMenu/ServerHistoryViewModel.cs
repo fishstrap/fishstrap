@@ -73,10 +73,10 @@ namespace Bloxstrap.UI.ViewModels.ContextMenu
                     if (entry.RootActivity.TimeLeft < entry.TimeLeft)
                         entry.RootActivity.TimeLeft = entry.TimeLeft;
 
-                    if (entry.ServerType == ServerType.Public && !consolidatedJobIds.Contains(entry))
+                    if (entry.ServerType == ServerType.Public && !consolidatedJobIds.Contains(entry.RootActivity))
                     {
                         entry.RootActivity.JobId = entry.JobId;
-                        consolidatedJobIds.Add(entry);
+                        consolidatedJobIds.Add(entry.RootActivity);
                     }
 
                     GameHistory.Remove(entry);

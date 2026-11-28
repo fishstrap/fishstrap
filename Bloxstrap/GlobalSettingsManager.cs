@@ -128,6 +128,7 @@ namespace Bloxstrap
                 var uri = new Uri("pack://application:,,,/Resources/GlobalBasicSettings_Template.xml");
                 var resourceInfo = Application.GetResourceStream(uri);
 
+                Directory.CreateDirectory(Path.GetDirectoryName(FileLocation)!);
                 using (Stream resourceStream = resourceInfo.Stream)
                 using (FileStream fileStream = File.Create(FileLocation))
                 {
