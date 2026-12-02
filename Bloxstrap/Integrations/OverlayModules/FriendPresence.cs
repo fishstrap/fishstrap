@@ -121,7 +121,7 @@ namespace Bloxstrap.Integrations.OverlayModules
 
             if (DateTime.UtcNow - _friendsFetched > FriendsRefresh)
             {
-                var friends = await Http.GetJson<ApiArrayResponse<FriendResponse>>(
+                var friends = await Http.AuthGetJson<ApiArrayResponse<FriendResponse>>(
                     UrlBuilder.BuildApiUrl("friends", $"v1/users/{me.Id}/friends"));
 
                 _friends = friends?.Data?.Select(x => x.Id).Where(x => x > 0).Distinct().ToList() ?? new List<long>();

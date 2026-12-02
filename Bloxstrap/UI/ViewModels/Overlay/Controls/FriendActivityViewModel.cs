@@ -167,7 +167,17 @@ namespace Bloxstrap.UI.ViewModels.Overlay.Controls
                 _overlay?.WatchFriendsForPanel();
 
                 if (_presence is not null && !_presence.HasLooked)
-                    await _presence.PollAsync();
+                {
+                    try
+                    {
+                        await _presence.PollAsync();
+                    }
+                    catch (HttpRequestException ex)
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, "Couldn't check on friends, loading conversations anyway");
+                        App.Logger.WriteException(LOG_IDENT, ex);
+                    }
+                }
 
                 List<Conversation> conversations = _party is null ? new() : await _party.GetAllConversations();
 
