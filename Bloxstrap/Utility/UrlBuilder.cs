@@ -17,6 +17,7 @@ namespace Bloxstrap.Utility
             return new(url);
         }
 
+        public static Uri BuildApisUrl(string path, bool secure = true) => BuildApiUrl("apis", path, secure);
         public static Uri BuildApisUrl(string service, string path, bool secure = true) => BuildApiUrl("apis", $"{service.Trim('/')}/{path.TrimStart('/')}", secure);
 
         public static string BuildPlacelauncherUrl(long placeId, string? jobId)
