@@ -4709,6 +4709,33 @@ namespace Bloxstrap.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Allow Discord invites.
+        /// </summary>
+        public static string Menu_Integrations_DiscordInvites_Title {
+            get {
+                return ResourceManager.GetString("Menu.Integrations.DiscordInvites.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lets friends join you through Discord. Works in public servers and private servers you joined from the website..
+        /// </summary>
+        public static string Menu_Integrations_DiscordInvites_Description {
+            get {
+                return ResourceManager.GetString("Menu.Integrations.DiscordInvites.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} wants to join your game..
+        /// </summary>
+        public static string Dialog_DiscordInvites_JoinRequest {
+            get {
+                return ResourceManager.GetString("Dialog.DiscordInvites.JoinRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Shows the Roblox account you&apos;re playing with on your Discord profile..
         /// </summary>
         public static string Menu_Integrations_ShowAccountOnProfile_Description {
@@ -6646,6 +6673,69 @@ namespace Bloxstrap.Resources {
         public static string Menu_SettingsSaved_Title {
             get {
                 return ResourceManager.GetString("Menu.SettingsSaved.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game shortcuts.
+        /// </summary>
+        public static string Menu_Shortcuts_Game_Title {
+            get {
+                return ResourceManager.GetString("Menu.Shortcuts.Game.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paste a Roblox game link to add a shortcut for it to your desktop..
+        /// </summary>
+        public static string Menu_Shortcuts_Game_Description {
+            get {
+                return ResourceManager.GetString("Menu.Shortcuts.Game.Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create shortcut.
+        /// </summary>
+        public static string Menu_Shortcuts_Game_Create {
+            get {
+                return ResourceManager.GetString("Menu.Shortcuts.Game.Create", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added {0} to your desktop..
+        /// </summary>
+        public static string Menu_Shortcuts_Game_Created {
+            get {
+                return ResourceManager.GetString("Menu.Shortcuts.Game.Created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That isn't a Roblox game link..
+        /// </summary>
+        public static string Menu_Shortcuts_Game_InvalidLink {
+            get {
+                return ResourceManager.GetString("Menu.Shortcuts.Game.InvalidLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn't find that game..
+        /// </summary>
+        public static string Menu_Shortcuts_Game_NotFound {
+            get {
+                return ResourceManager.GetString("Menu.Shortcuts.Game.NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn't create the shortcut..
+        /// </summary>
+        public static string Menu_Shortcuts_Game_Failed {
+            get {
+                return ResourceManager.GetString("Menu.Shortcuts.Game.Failed", resourceCulture);
             }
         }
         

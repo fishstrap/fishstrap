@@ -3,7 +3,7 @@
     public class ActivityWatcher : IDisposable
     {
 
-        private const string GameMessageEntry                = "[FLog::Output] [BloxstrapRPC]";
+        private const string GameMessageEntry                = "[FLog::CreatorOutput] [BloxstrapRPC]";
         private const string GameJoiningEntry                = "[FLog::Output] ! Joining game";
 
         // these entries are technically volatile!
@@ -53,6 +53,10 @@
         public List<ActivityData> History = new();
 
         public bool IsDisposed = false;
+
+        public PrivateServerData? PrivateServer { get; init; }
+
+        private bool _privateCodeUsed = false;
 
         public ActivityWatcher(string? logFile = null)
         {
@@ -230,7 +234,16 @@
                         string referral = loadTimeMatch.Groups[1].Value;
 
                         if (referral.Contains("RequestPrivateGame", StringComparison.OrdinalIgnoreCase) || referral.Contains("GameDetailPageJSHybridEvent", StringComparison.OrdinalIgnoreCase))
+                        {
                             Data.ServerType = ServerType.Private;
+
+                            if (!_privateCodeUsed && PrivateServer is not null && Data.PlaceId == PrivateServer.PlaceId)
+                            {
+                                Data.AccessCode = PrivateServer.AccessCode;
+                                Data.LinkCode = PrivateServer.LinkCode ?? string.Empty;
+                                _privateCodeUsed = true;
+                            }
+                        }
                     }
 
                     if (History.Any())
