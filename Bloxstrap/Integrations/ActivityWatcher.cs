@@ -135,6 +135,39 @@
             }
         }
 
+        private void HandleGameJoiningEntry(string logMessage)
+        {
+            const string LOG_IDENT = "ActivityWatcher::HandleGameJoiningEntry";
+
+            Match match = Regex.Match(logMessage, GameJoiningEntryPattern);
+
+            if (match.Groups.Count != 4)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Failed to assert format for game join entry");
+                App.Logger.WriteLine(LOG_IDENT, logMessage);
+                return;
+            }
+
+            InGame = false;
+            Data.PlaceId = long.Parse(match.Groups[2].Value);
+            Data.JobId = match.Groups[1].Value;
+            Data.MachineAddress = match.Groups[3].Value;
+
+            if (_teleportMarker)
+            {
+                Data.IsTeleport = true;
+                _teleportMarker = false;
+            }
+
+            if (_reservedTeleportMarker)
+            {
+                Data.ServerType = ServerType.Reserved;
+                _reservedTeleportMarker = false;
+            }
+
+            App.Logger.WriteLine(LOG_IDENT, $"Joining Game ({Data})");
+        }
+
         private void ReadLogEntry(string entry)
         {
             const string LOG_IDENT = "ActivityWatcher::ReadLogEntry";
@@ -179,35 +212,7 @@
             {
                 // We are not in a game, nor are in the process of joining one
                 if (logMessage.StartsWith(GameJoiningEntry))
-                {
-                    Match match = Regex.Match(logMessage, GameJoiningEntryPattern);
-
-                    if (match.Groups.Count != 4)
-                    {
-                        App.Logger.WriteLine(LOG_IDENT, $"Failed to assert format for game join entry");
-                        App.Logger.WriteLine(LOG_IDENT, logMessage);
-                        return;
-                    }
-
-                    InGame = false;
-                    Data.PlaceId = long.Parse(match.Groups[2].Value);
-                    Data.JobId = match.Groups[1].Value;
-                    Data.MachineAddress = match.Groups[3].Value;
-
-                    if (_teleportMarker)
-                    {
-                        Data.IsTeleport = true;
-                        _teleportMarker = false;
-                    }
-
-                    if (_reservedTeleportMarker)
-                    {
-                        Data.ServerType = ServerType.Reserved;
-                        _reservedTeleportMarker = false;
-                    }
-
-                    App.Logger.WriteLine(LOG_IDENT, $"Joining Game ({Data})");
-                }
+                    HandleGameJoiningEntry(logMessage);
             }
             else if (!InGame && Data.PlaceId != 0)
             {
@@ -292,7 +297,25 @@
             {
                 // We are confirmed to be in a game
 
-                if (logMessage.StartsWith(GameDisconnectedEntry))
+                if (logMessage.StartsWith(GameJoiningEntry))
+                {
+                    // Newer clients can log the join for the next server before the disconnect
+                    // from the current one (seen on teleports), so close out the current game
+                    // here and handle the line as a fresh join. The disconnect line that follows
+                    // is then ignored because we are no longer in game.
+                    App.Logger.WriteLine(LOG_IDENT, $"Joining another server before disconnect was logged, leaving ({Data})");
+
+                    Data.TimeLeft = DateTime.Now;
+                    History.Insert(0, Data);
+
+                    InGame = false;
+                    Data = new();
+
+                    OnGameLeave?.Invoke(this, EventArgs.Empty);
+
+                    HandleGameJoiningEntry(logMessage);
+                }
+                else if (logMessage.StartsWith(GameDisconnectedEntry))
                 {
                     App.Logger.WriteLine(LOG_IDENT, $"Disconnected from Game ({Data})");
 
