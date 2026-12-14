@@ -129,6 +129,9 @@
   <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
     <value>無法連線，這可能是因為您的網路問題或者是防火牆設定，如果您的網路連線沒問題，請確認你的防毒軟體沒有干預 Fishstrap 的網路權限。</value>
   </data>
+  <data name="Dialog.Connectivity.MatchmakingFailed" xml:space="preserve">
+    <value>本次工作階段將停用 BetterMatchmaking。</value>
+  </data>
   <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
     <value>您要先安裝Fishstrap才能解除安裝。</value>
   </data>
@@ -253,9 +256,17 @@
   <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
     <value>地區</value>
   </data>
+  <data name="ContextMenu.ServerInformation.Uptime" xml:space="preserve">
+    <value>運作時間</value>
+  </data>
   <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
     <value>地區：{0} 
 點擊查看更多</value>
+  </data>
+  <data name="ContextMenu.ServerDetails.Notification.Text" xml:space="preserve">
+    <value>地區：{0}
+運作時間：{1}</value>
+    <comment>since we dont have crowdin for fishstrap we will just change the string name to not have old translated strings</comment>
   </data>
   <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
     <value>已連接至公共伺服器</value>
@@ -654,6 +665,15 @@
   </data>
   <data name="Menu.Integrations.AllowActivityJoining.Title" xml:space="preserve">
     <value>允許其他人利用Discord活動狀態來加入遊戲</value>
+  </data>
+  <data name="Menu.Integrations.DiscordInvites.Title" xml:space="preserve">
+    <value>允許 Discord 邀請</value>
+  </data>
+  <data name="Menu.Integrations.DiscordInvites.Description" xml:space="preserve">
+    <value>讓好友透過 Discord 加入您所在的遊戲。適用於公共伺服器，以及您從網站加入的私人伺服器。</value>
+  </data>
+  <data name="Dialog.DiscordInvites.JoinRequest" xml:space="preserve">
+    <value>{0} 想加入您的遊戲。</value>
   </data>
   <data name="Menu.Integrations.ShowAccountOnProfile.Description" xml:space="preserve">
     <value>在您的 Discord 個人資料上顯示您正在使用的 Roblox 帳號。</value>
@@ -1171,9 +1191,28 @@ Fishstrap 安裝在 "{1}"。</value>
     <value>安裝</value>
     <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
   </data>
+  <data name="LaunchMenu.Discord" xml:space="preserve">
+    <value>加入我們的 Discord 伺服器</value>
+    <comment>Call-to-action button</comment>
+  </data>
   <data name="Paths.Icons" xml:space="preserve">
     <value>圖示</value>
     <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
+    <value>Vulkan</value>
+  </data>
+  <data name="Common_FastFlags" xml:space="preserve">
+    <value>Fast Flag 編輯器</value>
+  </data>
+  <data name="Menu.Load" xml:space="preserve">
+    <value>載入</value>
+  </data>
+  <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
+    <value>正在取消 Roblox 更新。</value>
+  </data>
+  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
+    <value>通道</value>
   </data>
   <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
     <value>啟動 Roblox Studio</value>
@@ -1205,23 +1244,148 @@ Fishstrap 安裝在 "{1}"。</value>
     <value>連接超時。這可能是因為較差的網路或被防火牆阻止連線。</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="Menu.Channel.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.Channel.Description" xml:space="preserve">
+    <value>變更 Roblox 與 Fishstrap 的部署與安裝設定。</value>
   </data>
-  <data name="Common.Channel" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Common.Channel" xml:space="preserve">
+    <value>通道</value>
   </data>
-  <data name="Menu.ChannelChanger.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
+    <value>選擇部署通道。除非您清楚自己在做什麼，否則請不要更改。</value>
   </data>
-  <data name="Common.Version" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Common.Version" xml:space="preserve">
+    <value>版本</value>
   </data>
-  <data name="Common.VersionGuid" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Common.VersionGuid" xml:space="preserve">
+    <value>版本 GUID</value>
+  </data>
+  <data name="Menu.Channel.StaticDirectory.Title" xml:space="preserve">
+    <value>固定目錄</value>
+  </data>
+  <data name="Menu.Channel.StaticDirectory.Description" xml:space="preserve">
+    <value>將安裝目錄從 version-xxx 改為依 BinaryType 命名。</value>
+  </data>
+  <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
+    <value>正在下載</value>
+  </data>
+  <data name="Bootstrapper.Status.DownloadingPackages" xml:space="preserve">
+    <value>正在下載 - {0} / {1}</value>
+  </data>
+  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
+    <value>啟動器下載狀態</value>
+  </data>
+  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
+    <value>更改下載時顯示的文字。{0} 為套件名稱，{1} 為已下載的套件大小，{2} 為所有套件的總大小。</value>
+  </data>
+  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
+    <value>清除 FFlags</value>
+  </data>
+  <data name="Common.Debug" xml:space="preserve">
+    <value>偵錯</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
+    <value>Roblox 選單</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
+    <value>使用 FFlags 精簡 Roblox 選單</value>
+  </data>
+  <data name="Common.Deployment" xml:space="preserve">
+    <value>部署</value>
+  </data>
+  <data name="Common.Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Common.RobloxStudio" xml:space="preserve">
+    <value>Roblox Studio</value>
+  </data>
+  <data name="Menu.Context.PlayerLogs.Description" xml:space="preserve">
+    <value>顯示離開／加入您所在伺服器的玩家。</value>
+  </data>
+  <data name="Common.Type" xml:space="preserve">
+    <value>類型</value>
+  </data>
+  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
+    <value>版本雜湊</value>
+  </data>
+  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
+    <value>強制 Fishstrap 下載指定雜湊值的版本。如果您不清楚此設定的作用，請不要更改。</value>
+  </data>
+  <data name="Menu.SaveAndLaunch" xml:space="preserve">
+    <value>儲存並啟動</value>
+  </data>
+  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
+    <value>您已停用更新，但目前缺少用戶端。
+	為避免發生問題，本次仍會執行更新。</value>
+  </data>
+  <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
+    <value>玩家日誌</value>
+  </data>
+  <data name="Common.Message" xml:space="preserve">
+    <value>訊息</value>
+  </data>
+  <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
+    <value>抱歉</value>
+  </data>
+  <data name="Dialog.Bloxshade.Setting" xml:space="preserve">
+    <value>Fishstrap 已不再支援 Bloxshade。
+如需更多資訊，請加入 Bloxshade 的 Discord 伺服器。</value>
+  </data>
+  <data name="Common.Profiles" xml:space="preserve">
+    <value>設定檔</value>
+  </data>
+  <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
+    <value>此通道已過時，可能已不再更新。請改用其他通道。</value>
+  </data>
+  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
+    <value>您目前所在的通道（{0}）已過時，似乎不再接收更新。
+要切換到預設通道（{1}）嗎？</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
+    <value>通道變更要求的處理方式</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
+    <value>Roblox 或 Fishstrap 可能會嘗試變更您偏好的通道。</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
+    <value>自動變更</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
+    <value>每次都詢問</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
+    <value>永不變更</value>
+  </data>
+  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
+    <value>Roblox 正嘗試將您的通道設為 {0}，但您目前偏好的通道是 {1}。
+
+
+要將偏好的通道切換為 {0} 嗎？</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ExportJson.IncludePresets" xml:space="preserve">
+    <value>要包含預設的 FFlags 嗎？</value>
   </data>
   <data name="App.OSDeprecation.Win7_81" xml:space="preserve">
     <value>Roblox 已不再支援 Windows 7 和 8.1。 如果您想要繼續遊玩的話，請更新至 Windows 10 或更新的作業系統。</value>
+  </data>
+  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
+    <value>您目前使用的通道（{0}）已不再對外開放。您將改用預設通道（{1}）。</value>
+  </data>
+  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
+    <value>正在取得最新的部署資訊，請稍候...</value>
+  </data>
+  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
+    <value>指定的通道不存在或為私人通道</value>
+  </data>
+  <data name="Installer.FailedToImportSettings" xml:space="preserve">
+    <value>無法匯入 Bloxstrap 設定。
+
+{0}</value>
+  </data>
+  <data name="Installer.ImportSettings" xml:space="preserve">
+    <value>從 Bloxstrap 匯入設定</value>
+  </data>
+  <data name="Installer.InstallationNotFound" xml:space="preserve">
+    <value>找不到已安裝的 Bloxstrap。</value>
   </data>
   <data name="Bootstrapper.Status.UpgradingBloxstrap" xml:space="preserve">
     <value>正在取得最新的Fishstrap...</value>
@@ -1234,6 +1398,74 @@ Fishstrap 安裝在 "{1}"。</value>
   </data>
   <data name="Menu.Fishstrap.Analytics.Description" xml:space="preserve">
     <value>這是匿名的，絕對沒有像政府一樣幹走您的個人資料。我們收集的內容和其原因，請參考我們的[隱私政策]({0})。</value>
+  </data>
+  <data name="Menu.Fishstrap.ExportData.Title" xml:space="preserve">
+    <value>匯出診斷資料</value>
+  </data>
+  <data name="Menu.Fishstrap.ExportData.Description" xml:space="preserve">
+    <value>收集可上傳到網路上的資訊，以便排解您遇到的問題。</value>
+  </data>
+  <data name="Menu.Fishstrap.ExportData.ExportConfig" xml:space="preserve">
+    <value>Fishstrap 設定</value>
+    <comment>Label that appears next to a checkbox</comment>
+  </data>
+  <data name="Menu.Fishstrap.ExportData.ExportLogs" xml:space="preserve">
+    <value>所有 Fishstrap 日誌</value>
+    <comment>Label that appears next to a checkbox</comment>
+  </data>
+  <data name="Menu.Bootstrapper.CleanUp.Title" xml:space="preserve">
+    <value>清理工具</value>
+  </data>
+  <data name="Menu.Bootstrapper.CleanUp.Description" xml:space="preserve">
+    <value>Fishstrap 會刪除舊資料以節省空間</value>
+  </data>
+  <data name="Enums.CleanerOptions.Never" xml:space="preserve">
+    <value>永不</value>
+  </data>
+  <data name="Enums.CleanerOptions.OneDay" xml:space="preserve">
+    <value>1 天後</value>
+  </data>
+  <data name="Enums.CleanerOptions.OneWeek" xml:space="preserve">
+    <value>1 週後</value>
+  </data>
+  <data name="Enums.CleanerOptions.TwoWeeks" xml:space="preserve">
+    <value>2 週後</value>
+  </data>
+  <data name="Enums.CleanerOptions.OneMonth" xml:space="preserve">
+    <value>1 個月後</value>
+  </data>
+  <data name="Enums.CleanerOptions.TwoMonths" xml:space="preserve">
+    <value>2 個月後</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Age.Title" xml:space="preserve">
+    <value>何時刪除檔案</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Age.Description" xml:space="preserve">
+    <value>超過指定保留期限的檔案將被刪除。</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Cache.Title" xml:space="preserve">
+    <value>快取</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Cache.Description" xml:space="preserve">
+    <value>舊的下載檔案將被刪除。</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.StudioCache.Title" xml:space="preserve">
+    <value>Studio 快取</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.StudioCache.Description" xml:space="preserve">
+    <value>舊的 Studio 下載檔案將被刪除。</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Logs.Title" xml:space="preserve">
+    <value>日誌</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Logs.Description" xml:space="preserve">
+    <value>舊的日誌檔案將被刪除。</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.IncludeBloxstrap.Title" xml:space="preserve">
+    <value>Fishstrap 日誌</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.IncludeBloxstrap.Description" xml:space="preserve">
+    <value>Fishstrap 日誌將被刪除。</value>
   </data>
   <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
     <value>空白</value>
@@ -1446,6 +1678,9 @@ Fishstrap 安裝在 "{1}"。</value>
   <data name="Common.CreateNew" xml:space="preserve">
     <value>新建</value>
   </data>
+  <data name="Menu.Bloxstrap.Description" xml:space="preserve">
+    <value>調整 Fishstrap 自身行為相關的選項。</value>
+  </data>
   <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
     <value>背景更新</value>
   </data>
@@ -1458,38 +1693,176 @@ Fishstrap 安裝在 "{1}"。</value>
   <data name="Common.Edit" xml:space="preserve">
     <value>編輯</value>
   </data>
+  <data name="Menu.FastFlagsDisabled.Header" xml:space="preserve">
+    <value>FastFlags 已暫時停用</value>
+  </data>
+  <data name="Menu.FastFlagsDisabled.Description" xml:space="preserve">
+    <value>如需更多資訊，請加入 Fishstrap 的 Discord 伺服器</value>
+  </data>
+  <data name="Bootstrapper.Status.WaitingForData" xml:space="preserve">
+    <value>正在等待資料</value>
+  </data>
+  <data name="Menu.FastFlags.EditorInfo" xml:space="preserve">
+    <value>Roblox 只會套用白名單中的 FFlags。</value>
+  </data>
+  <data name="Common.Geometry" xml:space="preserve">
+    <value>幾何</value>
+  </data>
+  <data name="Menu.FastFlags.Geometry.Description" xml:space="preserve">
+    <value>控制 Roblox 渲染 3D 幾何圖形的方式。</value>
+  </data>
+  <data name="Menu.FastFlags.MeshDetail.Header" xml:space="preserve">
+    <value>網格細節</value>
+  </data>
+  <data name="Menu.FastFlags.MeshDetail.Description" xml:space="preserve">
+    <value>控制遊戲中網格的細緻程度。</value>
+  </data>
+  <data name="Menu.FastFlags.MeshDetail.LowQualityWarning" xml:space="preserve">
+    <value>降低網格細節可能會讓部分網格消失。</value>
+  </data>
+  <data name="Common.LowestQuality" xml:space="preserve">
+    <value>最低品質</value>
+  </data>
+  <data name="Common.HighestQuality" xml:space="preserve">
+    <value>最高品質</value>
+  </data>
+  <data name="Common.UnknownStatus" xml:space="preserve">
+    <value>未知狀態</value>
+  </data>
+  <data name="Common.Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Menu.GPSEditor.FramerateCap.Title" xml:space="preserve">
+    <value>幀率上限</value>
+  </data>
+  <data name="Menu.GPSEditor.FramerateCap.Description" xml:space="preserve">
+    <value>解除 Roblox 的幀率上限。不建議超過 240 FPS。</value>
+  </data>
   <data name="About.Title" xml:space="preserve">
     <value>關於 Fishstrap</value>
   </data>
-  <data name="Enums.BootstrapperStyle.TwentyFiveDialog" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Common.GlobalSettings" xml:space="preserve">
+    <value>全域設定</value>
   </data>
-  <data name="Bootstrapper.Experimental.BetterMatchmaking.FollowUser" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.GBSEditor.Description" xml:space="preserve">
+    <value>直接在 Fishstrap 選單中調整遊戲內設定。</value>
   </data>
-  <data name="Bootstrapper.Experimental.BetterMatchmaking.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.GBSEditor.UITransparency.Title" xml:space="preserve">
+    <value>透明度</value>
   </data>
-  <data name="Bootstrapper.Experimental.BetterMatchmaking.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.GBSEditor.UITransparency.Description" xml:space="preserve">
+    <value>自訂 UI 元素的透明度。</value>
   </data>
-  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.GBSEditor.ReducedMotion.Title" xml:space="preserve">
+    <value>減少動態效果</value>
   </data>
-  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.GBSEditor.ReducedMotion.Description" xml:space="preserve">
+    <value>移除 Esc 選單的動畫。</value>
+  </data>
+  <data name="Menu.GBSEditor.FontSize.Title" xml:space="preserve">
+    <value>字體大小</value>
+  </data>
+  <data name="Menu.GBSEditor.FontSize.Description" xml:space="preserve">
+    <value>選擇字體顯示的大小。</value>
+  </data>
+  <data name="Menu.GBSEditor.GraphicsQuality.Title" xml:space="preserve">
+    <value>畫質</value>
+  </data>
+  <data name="Common.Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Menu.GBSEditor.MouseSensitivity.Title" xml:space="preserve">
+    <value>滑鼠靈敏度</value>
+  </data>
+  <data name="Menu.GBSEditor.MouseSensitivity.Description" xml:space="preserve">
+    <value>更改遊戲中鏡頭移動的速度。</value>
+  </data>
+  <data name="Menu.GBSEditor.VREnabled.Title" xml:space="preserve">
+    <value>啟用 VR</value>
+  </data>
+  <data name="Menu.GBSEditor.GraphicsQuality.Description" xml:space="preserve">
+    <value>設定遊戲的畫質</value>
+  </data>
+  <data name="Menu.GBSEditor.ReadOnly.Title" xml:space="preserve">
+    <value>設為唯讀</value>
+  </data>
+  <data name="Menu.GBSEditor.ReadOnly.Description" xml:space="preserve">
+    <value>防止 Roblox 覆寫全域設定。</value>
+  </data>
+  <data name="Menu.FastFlags.FRMQualityOverride.Title" xml:space="preserve">
+    <value>FRM 品質覆寫</value>
+  </data>
+  <data name="Menu.FastFlags.FRMQualityOverride.Description" xml:space="preserve">
+    <value>選擇 Roblox 應使用的 FRM 品質。</value>
+  </data>
+  <data name="Menu.Bootstrapper.AllowCookieAccess.Title" xml:space="preserve">
+    <value>允許 Fishstrap 存取您的 Roblox 帳號</value>
+  </data>
+  <data name="Menu.Bootstrapper.AllowCookieAccess.Description" xml:space="preserve">
+    <value>允許 Fishstrap 使用您的驗證 Cookie 存取 Roblox API。[Fishstrap 會存取哪些內容？]({0})</value>
+  </data>
+  <data name="Common.Timestamp" xml:space="preserve">
+    <value>時間戳記</value>
+  </data>
+  <data name="Menu.Channel.RobloxDomain.Title" xml:space="preserve">
+    <value>Roblox 網域</value>
+  </data>
+  <data name="Menu.Channel.RobloxDomain.Description" xml:space="preserve">
+    <value>設定 Roblox 與 Fishstrap 要使用的網域。請只輸入信任的網域。</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.TwentyFiveDialog" xml:space="preserve">
+    <value>Roblox (~2025)</value>
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.FollowUser" xml:space="preserve">
+    <value>您的好友似乎正在玩這款遊戲。要加入對方嗎？</value>
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.Title" xml:space="preserve">
+    <value>啟用 BetterMatchmaking</value>
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.Description" xml:space="preserve">
+    <value>讓 Fishstrap 決定您要加入哪個伺服器。優先選擇與您距離最近的伺服器。</value>
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Title" xml:space="preserve">
+    <value>隨機選擇 BetterMatchmaking 伺服器</value>
+  </data>
+  <data name="Bootstrapper.Experimental.BetterMatchmaking.RandomizeServer.Description" xml:space="preserve">
+    <value>從最佳伺服器清單中隨機選出要加入的伺服器。</value>
+  </data>
+  <data name="Menu.Appearance.RobloxTitle.Title" xml:space="preserve">
+    <value>Roblox 標題</value>
+  </data>
+  <data name="Menu.Appearance.RobloxTitle.Description" xml:space="preserve">
+    <value>選擇 Roblox 視窗要顯示的標題。</value>
+  </data>
+  <data name="Menu.Appearance.RobloxIcon.Title" xml:space="preserve">
+    <value>Roblox 圖示</value>
+  </data>
+  <data name="Menu.Appearance.RobloxIcon.Description" xml:space="preserve">
+    <value>選擇 Roblox 在工作列上顯示的圖示。</value>
   </data>
   <data name="Menu.Integrations.MultiInstanceLaunching.Warning" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
   </data>
-  <data name="Enums.BootstrapperStyle.TerminalDialog" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Enums.BootstrapperStyle.TerminalDialog" xml:space="preserve">
+    <value>Windows 終端機</value>
   </data>
-  <data name="Enums.DiscordRPCStatusDisplay.Name" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Common.Acrylic" xml:space="preserve">
+    <value>壓克力背景</value>
   </data>
-  <data name="Enums.DiscordRPCStatusDisplay.Details" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.Appearance.Acrylic.Description" xml:space="preserve">
+    <value>為設定選單和其他對話方塊啟用壓克力背景。（注意：在 Windows 11 上無效）</value>
+  </data>
+  <data name="Menu.Appearance.AcrylicOpacity.Title" xml:space="preserve">
+    <value>壓克力背景不透明度</value>
+  </data>
+  <data name="Menu.Appearance.AcrylicOpacity.Description" xml:space="preserve">
+    <value>設定壓克力背景的不透明度。</value>
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Name" xml:space="preserve">
+    <value>名稱（正在玩 Roblox）</value>
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Details" xml:space="preserve">
+    <value>詳細資訊（正在玩〈遊戲名稱〉）</value>
   </data>
   <data name="Menu.Channel.RobloxUpgrades" type="System.Resources.ResXNullRef, System.Windows.Forms">
     <value />
@@ -1548,10 +1921,95 @@ Fishstrap 安裝在 "{1}"。</value>
   <data name="Menu.GBSEditor.Graphics.Description" xml:space="preserve">
     <value />
   </data>
-  <data name="Menu.Integrations.StatusDisplay.Title" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.Integrations.StatusDisplay.Title" xml:space="preserve">
+    <value>Discord 狀態顯示</value>
   </data>
-  <data name="Menu.Integrations.StatusDisplay.Description" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="Menu.Integrations.StatusDisplay.Description" xml:space="preserve">
+    <value>選擇您想要的狀態顯示類型。</value>
+  </data>
+  <data name="Menu.Channel.RobloxDomain.InvalidDomain" xml:space="preserve">
+    <value>您輸入的網域似乎無效。
+除非您清楚自己在做什麼，否則請不要更改此設定。</value>
+  </data>
+  <data name="Menu.Integrations.EnableWindowManipulation.Title" xml:space="preserve">
+    <value>啟用視窗控制</value>
+  </data>
+  <data name="Menu.Integrations.EnableWindowManipulation.Description" xml:space="preserve">
+    <value>允許 Fishstrap 存取 Roblox 的視窗控制代碼，以提供更好的自訂選項與功能。</value>
+  </data>
+  <data name="Menu.Integrations.FakeVulkanBorderless.Title" xml:space="preserve">
+    <value>為 Vulkan 啟用無邊框全螢幕</value>
+  </data>
+  <data name="Menu.Integrations.FakeVulkanBorderless.Description" xml:space="preserve">
+    <value>讓您在使用 Vulkan 時使用模擬的無邊框全螢幕。</value>
+  </data>
+  <data name="Common.WindowManipulation" xml:space="preserve">
+    <value>視窗控制</value>
+  </data>
+  <data name="Menu.Appearance.WindowManipulationAlert" xml:space="preserve">
+    <value>此功能需要啟用視窗控制</value>
+  </data>
+  <data name="Enums.RobloxTheme.Default" xml:space="preserve">
+    <value>預設</value>
+  </data>
+  <data name="Enums.RobloxTheme.Light" xml:space="preserve">
+    <value>明亮</value>
+  </data>
+  <data name="Enums.RobloxTheme.Dark" xml:space="preserve">
+    <value>深暗</value>
+  </data>
+  <data name="Menu.Integrations.RobloxApp" xml:space="preserve">
+    <value>應用程式設定（Roblox）</value>
+  </data>
+  <data name="Menu.Integrations.EnableRobloxBackgroundApp.Title" xml:space="preserve">
+    <value>讓 Roblox 在背景執行</value>
+  </data>
+  <data name="Menu.Integrations.EnableRobloxBackgroundApp.Description" xml:space="preserve">
+    <value>讓 Roblox 隨 Windows 啟動，並在您關閉後繼續留在通知區域。</value>
+  </data>
+  <data name="Menu.Integrations.RobloxTheme.Title" xml:space="preserve">
+    <value>Roblox 應用程式主題</value>
+  </data>
+  <data name="Menu.Integrations.RobloxTheme.Description" xml:space="preserve">
+    <value>Roblox 應用程式使用的主題。</value>
+  </data>
+  <data name="Dialog.DistributorSelector.Header" xml:space="preserve">
+    <value>選擇 Roblox 版本</value>
+  </data>
+  <data name="Dialog.DistributorSelector.Subtext" xml:space="preserve">
+    <value>選擇 Fishstrap 要使用的用戶端發行版本。</value>
+  </data>
+  <data name="Menu.Channel.ClientDistribution.Title" xml:space="preserve">
+    <value>Roblox 版本</value>
+  </data>
+  <data name="Menu.Channel.ClientDistribution.Description" xml:space="preserve">
+    <value>選擇 Fishstrap 要使用的用戶端發行版本。請注意，同意 Roblox 顯示的條款後，您的帳號狀態可能無法復原。</value>
+  </data>
+  <data name="Dialog.DistributorSelector.VNGWarning" xml:space="preserve">
+    <value>不建議在越南以外的地區使用 VNG 發行版本。
+同意 VNGGames 的條款可能會對您的 Roblox 帳號造成無法復原的變更。
+
+按「取消」返回。</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Title" xml:space="preserve">
+    <value>遊戲捷徑</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Description" xml:space="preserve">
+    <value>貼上 Roblox 遊戲連結，即可在桌面新增該遊戲的捷徑。</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Create" xml:space="preserve">
+    <value>建立捷徑</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Created" xml:space="preserve">
+    <value>已將 {0} 新增到桌面。</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.InvalidLink" xml:space="preserve">
+    <value>這不是 Roblox 遊戲連結。</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.NotFound" xml:space="preserve">
+    <value>找不到該遊戲。</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Failed" xml:space="preserve">
+    <value>無法建立捷徑。</value>
   </data>
 </root>
